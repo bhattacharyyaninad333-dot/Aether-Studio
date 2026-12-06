@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Manrope', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    /* Default fallback theme tokens (overridden dynamically by themeEngine) */
+    --th-bg: #0D0C0A;
+    --th-bg-secondary: #12100E;
+    --th-surface: #171512;
+    --th-surface-elevated: #211E19;
+    --th-surface-hover: rgba(245, 239, 230, 0.05);
+    --th-border: rgba(245, 239, 230, 0.09);
+    --th-border-strong: rgba(245, 239, 230, 0.20);
+    --th-text: #EAE4DA;
+    --th-text-bright: #F7F2EA;
+    --th-text-secondary: #ACA395;
+    --th-text-muted: #7C7468;
+    --th-accent: #E59838;
+    --th-accent-rgb: 229, 152, 56;
+    --th-accent-fg: #0A0806;
+    --th-accent-soft: rgba(229, 152, 56, 0.14);
+    --th-accent-border: rgba(229, 152, 56, 0.52);
+    --th-stage-bg: #080706;
+    --th-stage-glow-primary: rgba(229, 152, 56, 0.14);
+    --th-stage-glow-rim: rgba(124, 58, 237, 0.16);
+    --th-stage-spotlight: rgba(245, 222, 179, 0.06);
+    --th-glass-bg: rgba(255, 255, 255, 0.045);
+    --th-glass-border: rgba(255, 255, 255, 0.10);
+    --th-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --th-backdrop: rgba(0, 0, 0, 0.72);
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--th-bg);
+    color: var(--th-text);
+    overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  ::selection {
+    background-color: var(--th-accent-soft);
+    color: var(--th-text-bright);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Ensure native select dropdowns match current appearance */
+  select option {
+    background-color: var(--th-surface);
+    color: var(--th-text);
+  }
+}
+
+/* Precision studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--th-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--th-text-muted);
+}
+
+/* Studio range sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--th-border-strong);
+  border-radius: 2px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--th-accent);
+  border: 2px solid var(--th-surface);
+  box-shadow: 0 0 0 1px var(--th-accent-border);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 3px;
+  background: var(--th-border-strong);
+  border-radius: 2px;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--th-accent);
+  border: 2px solid var(--th-surface);
+  box-shadow: 0 0 0 1px var(--th-accent-border);
+}
+
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-disc-spin {
+  animation: vinyl-spin 16s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .vinyl-disc-spin {
+    animation: none !important;
+  }
+}

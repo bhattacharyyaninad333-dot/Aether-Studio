@@ -1,0 +1,6 @@
+{
+  "name": "Aether Studio",
+  "description": "Minimalist audiophile music player and precision 32-band mastering DSP console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
